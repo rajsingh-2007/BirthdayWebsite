@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Send a Birthday Surprise 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-peach: #fcece4;
+      --bg-card: #ffffff;
+      --accent-rust: #c85228;
+      --accent-rust-dark: #a63f1b;
+      --accent-border: #e6d5cc;
+      --text-main: #2d2624;
+      --text-muted: #6e6461;
+      --btn-disabled: #e8ded8;
+      --btn-disabled-text: #8c827e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: #f7f3f0;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Top Header Section */
+    .header-banner {
+      background-color: var(--bg-peach);
+      padding: 24px 24px 32px;
+      position: relative;
+      border-bottom: 1px solid rgba(200, 82, 40, 0.08);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge-icon {
+      width: 34px;
+      height: 34px;
+      background: #ffffff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      font-size: 16px;
+    }
+
+    .badge-label {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .step-counter {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .step-current {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--accent-rust);
+      line-height: 1;
+    }
+
+    .step-total {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .header-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Decorative subtle doodles */
+    .doodle {
+      position: absolute;
+      opacity: 0.45;
+      pointer-events: none;
+      font-size: 22px;
+    }
+    .doodle-1 { top: 14px; right: 24px; }
+    .doodle-2 { top: 75px; right: 20px; font-size: 26px; }
+
+    /* Form Body */
+    .form-body {
+      padding: 32px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .step-panel {
+      display: none;
+      flex-direction: column;
+      gap: 26px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .step-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Tab Input Group */
+    .input-wrapper {
+      position: relative;
+      margin-top: 10px;
+    }
+
+    .input-tab {
+      position: absolute;
+      top: -13px;
+      left: 0;
+      background-color: var(--bg-peach);
+      padding: 4px 12px;
+      border-radius: 8px 8px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-rust);
+      border: 1px solid var(--accent-border);
+      border-bottom: none;
+      z-index: 1;
+    }
+
+    .input-tab span {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .styled-input, .styled-textarea, .styled-select {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid var(--accent-border);
+      border-radius: 0 12px 12px 12px;
+      font-size: 15px;
+      color: var(--text-main);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .styled-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .styled-input::placeholder, .styled-textarea::placeholder {
+      color: #a89f9c;
+    }
+
+    .styled-input:focus, .styled-textarea:focus, .styled-select:focus {
+      border-color: var(--accent-rust);
+      box-shadow: 0 0 0 3px rgba(200, 82, 40, 0.1);
+    }
+
+    /* Theme / Vibe Selector Pills */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #fff;
+    }
+
+    .option-card:hover {
+      border-color: var(--accent-rust);
+    }
+
+    .option-card.selected {
+      background: var(--bg-peach);
+      border-color: var(--accent-rust);
+      font-weight: 700;
+    }
+
+    .option-emoji {
+      font-size: 26px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* Footer Navigation */
+    .footer-bar {
+      padding: 16px 24px 24px;
+      display: flex;
+      gap: 12px;
+      background: #fff;
+    }
+
+    .btn-back {
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: #fff;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .btn-next {
+      flex: 1;
+      padding: 16px 24px;
+      border-radius: 12px;
+      border: none;
+      background-color: var(--btn-disabled);
+      color: var(--btn-disabled-text);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: not-allowed;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-next.ready {
+      background-color: var(--accent-rust);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-next.ready:hover {
+      background-color: var(--accent-rust-dark);
+    }
+
+    /* Final Generated Card Preview */
+    .surprise-card {
+      background: linear-gradient(135deg, #fcece4 0%, #fff6f2 100%);
+      border: 2px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .surprise-age {
+      display: inline-block;
+      background: var(--accent-rust);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .surprise-heading {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .surprise-msg {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .surprise-from {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-rust);
+    }
+
+    .cake-interactive {
+      font-size: 54px;
+      margin: 16px 0;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+
+    .cake-interactive:active {
+      transform: scale(0.9);
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Header -->
+  <div class="header-banner" id="headerBanner">
+    <div class="doodle doodle-1">🎈 🎁</div>
+    <div class="doodle doodle-2">🎂</div>
+
+    <div class="top-bar">
+      <div class="badge-icon">🎂</div>
+      <div class="badge-label">Birthday</div>
+    </div>
+
+    <div class="step-counter">
+      <span class="step-current" id="stepNum">01</span>
+      <span class="step-total">/ 05</span>
+    </div>
+
+    <h1 class="header-title" id="headerTitle">Who’s the birthday star?</h1>
+    <p class="header-subtitle" id="headerSubtitle">You’re about to make someone’s day unforgettable</p>
+  </div>
+
+  <!-- Form Steps -->
+  <div class="form-body">
+    
+    <!-- STEP 1 -->
+    <div class="step-panel active" data-step="1">
+      <div class="input-wrapper">
+        <div class="input-tab">Their name</div>
+        <input type="text" id="theirName" class="styled-input" placeholder="e.g. Ananya" oninput="validateStep()" />
+      </div>
+
+      <div class="input-wrapper">
+        <div class="input-tab">Your name</div>
+        <input type="text" id="yourName" class="styled-input" placeholder="e.g. Rahul" oninput="validateStep()" />
+      </div>
+
+      <div class="input-wrapper">
+        <div class="input-tab">Turning age <span>(optional)</span></div>
+        <input type="number" id="turningAge" class="styled-input" placeholder="e.g. 25" />
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-panel" data-step="2">
+      <div class="options-grid" id="relationGrid">
+        <div class="option-card" onclick="selectOption('relation', 'Best Friend', this)">
+          <span class="option-emoji">👯‍♀️</span>Best Friend
+        </div>
+        <div class="option-card" onclick="selectOption('relation', 'Partner / Love', this)">
+          <span class="option-emoji">❤️</span>Partner / Love
+        </div>
+        <div class="option-card" onclick="selectOption('relation', 'Family', this)">
+          <span class="option-emoji">🏡</span>Family
+        </div>
+        <div class="option-card" onclick="selectOption('relation', 'Colleague / Friend', this)">
+          <span class="option-emoji">🥂</span>Colleague / Friend
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-panel" data-step="3">
+      <div class="input-wrapper">
+        <div class="input-tab">Your birthday wish</div>
+        <textarea id="wishMessage" class="styled-textarea" placeholder="Write something heartfelt, funny, or memorable..." oninput="validateStep()"></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-panel" data-step="4">
+      <div class="input-wrapper">
+        <div class="input-tab">A favorite memory <span>(optional)</span></div>
+        <textarea id="memoryText" class="styled-textarea" placeholder="Remember when we..." oninput="validateStep()"></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 5 (FINAL PREVIEW) -->
+    <div class="step-panel" data-step="5">
+      <div class="surprise-card" id="previewCard">
+        <div class="surprise-age" id="outAge" style="display:none;"></div>
+        <h2 class="surprise-heading" id="outHeading">Happy Birthday!</h2>
+        <div class="cake-interactive" id="cakeBtn" onclick="blowCandle()">🎂</div>
+        <p class="hint-text" id="candleHint">Tap the cake to make a wish & blow the candle!</p>
+        <p class="surprise-msg" id="outMessage"></p>
+        <p class="surprise-from" id="outFrom"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-bar">
+    <button class="btn-back" id="backBtn" onclick="prevStep()" style="display:none;">←</button>
+    <button class="btn-next" id="nextBtn" onclick="nextStep()">Let’s begin →</button>
+  </div>
+</div>
+
+<script>
+  let currentStep = 1;
+  const formData = {
+    theirName: '',
+    yourName: '',
+    turningAge: '',
+    relation: '',
+    wishMessage: '',
+    memoryText: ''
+  };
+
+  const stepMeta = {
+    1: {
+      title: "Who’s the birthday star?",
+      subtitle: "You’re about to make someone’s day unforgettable",
+      btnText: "Let’s begin →"
+    },
+    2: {
+      title: "How do you know them?",
+      subtitle: "Pick the vibe that fits your bond best",
+      btnText: "Continue →"
+    },
+    3: {
+      title: "Write your birthday wish",
+      subtitle: "Say what makes them special to you",
+      btnText: "Next step →"
+    },
+    4: {
+      title: "Add a special memory",
+      subtitle: "Optional — add an inside joke or favorite moment",
+      btnText: "Create surprise ✨"
+    },
+    5: {
+      title: "Your surprise is ready!",
+      subtitle: "Share this screen or copy the link to send",
+      btnText: "Copy Surprise Link 🔗"
+    }
+  };
+
+  function validateStep() {
+    const nextBtn = document.getElementById('nextBtn');
+    let isValid = false;
+
+    if (currentStep === 1) {
+      formData.theirName = document.getElementById('theirName').value.trim();
+      formData.yourName = document.getElementById('yourName').value.trim();
+      formData.turningAge = document.getElementById('turningAge').value.trim();
+      isValid = formData.theirName.length > 0 && formData.yourName.length > 0;
+    } else if (currentStep === 2) {
+      isValid = formData.relation.length > 0;
+    } else if (currentStep === 3) {
+      formData.wishMessage = document.getElementById('wishMessage').value.trim();
+      isValid = formData.wishMessage.length > 0;
+    } else if (currentStep === 4 || currentStep === 5) {
+      formData.memoryText = document.getElementById('memoryText').value.trim();
+      isValid = true;
+    }
+
+    if (isValid) {
+      nextBtn.classList.add('ready');
+    } else {
+      nextBtn.classList.remove('ready');
+    }
+    return isValid;
+  }
+
+  function selectOption(key, value, el) {
+    formData[key] = value;
+    document.querySelectorAll('#relationGrid .option-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    validateStep();
+  }
+
+  function updateUI() {
+    document.querySelectorAll('.step-panel').forEach(panel => {
+      panel.classList.toggle('active', Number(panel.dataset.step) === currentStep);
+    });
+
+    document.getElementById('stepNum').textContent = String(currentStep).padStart(2, '0');
+    document.getElementById('headerTitle').textContent = stepMeta[currentStep].title;
+    document.getElementById('headerSubtitle').textContent = stepMeta[currentStep].subtitle;
+    document.getElementById('nextBtn').textContent = stepMeta[currentStep].btnText;
+    document.getElementById('backBtn').style.display = currentStep > 1 ? 'block' : 'none';
+
+    if (currentStep === 5) {
+      renderSurprise();
+    }
+
+    validateStep();
+  }
+
+  function nextStep() {
+    if (!validateStep()) return;
+
+    if (currentStep < 5) {
+      currentStep++;
+      updateUI();
+    } else {
+      const shareText = `🎂 Happy Birthday ${formData.theirName}! ${formData.wishMessage} — From ${formData.yourName}`;
+      navigator.clipboard.writeText(shareText);
+      const btn = document.getElementById('nextBtn');
+      btn.textContent = "Copied to clipboard! ✅";
+      setTimeout(() => btn.textContent = stepMeta[5].btnText, 2500);
+    }
+  }
+
+  function prevStep() {
+    if (currentStep > 1) {
+      currentStep--;
+      updateUI();
+    }
+  }
+
+  function renderSurprise() {
+    document.getElementById('outHeading').textContent = `Happy Birthday, ${formData.theirName}!`;
+    
+    const ageBadge = document.getElementById('outAge');
+    if (formData.turningAge) {
+      ageBadge.textContent = `Chapter ${formData.turningAge} ✨`;
+      ageBadge.style.display = 'inline-block';
+    } else {
+      ageBadge.style.display = 'none';
+    }
+
+    let fullMsg = formData.wishMessage;
+    if (formData.memoryText) {
+      fullMsg += `\n\n"${formData.memoryText}"`;
+    }
+    document.getElementById('outMessage').textContent = fullMsg;
+    document.getElementById('outFrom').textContent = `With love, ${formData.yourName}`;
+  }
+
+  function blowCandle() {
+    const cake = document.getElementById('cakeBtn');
+    const hint = document.getElementById('candleHint');
+    cake.textContent = '🎉🍰🎉';
+    hint.textContent = 'Wish made! Have the best year ahead!';
+  }
+</script>
+
+</body>
+</html>
